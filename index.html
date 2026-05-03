@@ -52,23 +52,20 @@
     @media(max-width:900px){.quiz-grid,.big-policy,.what-grid{grid-template-columns:1fr}.thank-actions{grid-template-columns:1fr}}
 
   
-
-    /* Mobile navigation fix: keep menu visible and scrollable on phones */
-    @media(max-width:700px){
-      .topbar{position:sticky;top:0;z-index:80}
-      .nav{min-height:auto;display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:12px 0}
-      .brand{align-self:flex-start;max-width:100%}
-      .brand span{font-size:12px;line-height:1.25}
-      .navlinks{display:flex!important;width:100%;gap:8px;overflow-x:auto;overflow-y:hidden;padding:2px 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch;mask-image:linear-gradient(90deg,#000 0%,#000 88%,transparent 100%)}
-      .navlinks::-webkit-scrollbar{display:none}
-      .navlinks a,.navlinks .navbtn{flex:0 0 auto;white-space:nowrap;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);border-radius:999px;padding:10px 13px;font-size:14px;line-height:1;color:#eef6ff}
-      .navlinks .navbtn{height:auto;margin:0;cursor:pointer}
-    }
+    .mobile-menu-btn{display:none;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.08);color:#fff;font-weight:800;padding:12px 15px;cursor:pointer;white-space:nowrap}
+    .mobile-menu-backdrop{position:fixed;inset:0;z-index:89;background:rgba(3,9,18,.55);backdrop-filter:blur(6px);display:none}
+    .mobile-menu-backdrop.open{display:block}
+    .mobile-menu-panel{position:fixed;left:14px;right:14px;top:92px;z-index:90;display:none;flex-direction:column;gap:10px;padding:16px;border:1px solid var(--line);border-radius:24px;background:rgba(8,17,32,.98);box-shadow:0 24px 70px rgba(0,0,0,.45)}
+    .mobile-menu-panel.open{display:flex}
+    .mobile-menu-panel a,.mobile-menu-panel button{display:block;width:100%;text-align:left;border:1px solid rgba(255,255,255,.09);border-radius:16px;background:rgba(255,255,255,.055);color:#f8fafc;padding:14px 15px;font-size:16px;font-weight:750;cursor:pointer}
+    .mobile-menu-panel button{font-family:inherit}
+    @media(max-width:700px){.topbar{position:sticky}.nav{min-height:86px}.brand{min-width:0}.brand b{font-size:18px}.brand span{font-size:13px}.mobile-menu-btn{display:inline-flex;align-items:center;gap:7px}.navlinks{display:none!important}.mobile-menu-panel{top:96px}.hero{padding-top:32px}}
+    @media(min-width:701px){.mobile-menu-panel,.mobile-menu-backdrop{display:none!important}}
 
   </style>
 </head>
 <body>
-  <div class="topbar"><div class="container nav"><a href="#top" class="brand"><div class="logo">N</div><div><b>North Star Trade</b><span>Персональный подбор товаров под заказ</span></div></a><div class="navlinks"><a href="#catalog-section">Каталог</a><a href="#choice-quiz">Помочь выбрать</a><a href="#custom">Индивидуальная заявка</a><a href="#status">Статус</a><a href="#about">О компании</a><a href="#calc">Калькулятор</a><a href="#brands">Бренды</a><button class="navbtn" onclick="toggleAdminLogin()">Админ</button></div></div></div>
+  <div class="topbar"><div class="container nav"><a href="#top" class="brand"><div class="logo">N</div><div><b>North Star Trade</b><span>Персональный подбор товаров под заказ</span></div></a><div class="navlinks"><a href="#catalog-section">Каталог</a><a href="#choice-quiz">Помочь выбрать</a><a href="#custom">Индивидуальная заявка</a><a href="#status">Статус</a><a href="#about">О компании</a><a href="#calc">Калькулятор</a><a href="#brands">Бренды</a><button class="navbtn" onclick="toggleAdminLogin()">Админ</button></div><button class="mobile-menu-btn" type="button" aria-label="Открыть меню" onclick="toggleMobileMenu()">☰ Меню</button></div></div><div class="mobile-menu-backdrop" id="mobileMenuBackdrop" onclick="closeMobileMenu()"></div><nav class="mobile-menu-panel" id="mobileMenuPanel" aria-label="Мобильное меню"><a href="#catalog-section" onclick="closeMobileMenu()">Каталог</a><a href="#choice-quiz" onclick="closeMobileMenu()">Помочь выбрать</a><a href="#custom" onclick="closeMobileMenu()">Индивидуальная заявка</a><a href="#status" onclick="closeMobileMenu()">Статус заявки</a><a href="#about" onclick="closeMobileMenu()">О компании</a><a href="#calc" onclick="closeMobileMenu()">Калькулятор</a><a href="#brands" onclick="closeMobileMenu()">Бренды</a><button type="button" onclick="closeMobileMenu(); toggleAdminLogin();">Админ</button></nav>
   <main class="container" id="top">
     <section class="hero"><div class="hero-grid"><div><div class="eyebrow">✓ Частная компания по подбору и поставке товаров</div><div class="hero-title">Привозим <span>технику и популярные товары</span> под заказ</div><p class="hero-lead">Подбираем товары из Дубая, Китая, Турции, Европы и по России. Клиент оставляет заявку, мы проверяем наличие, согласовываем стоимость, выкупаем и сопровождаем доставку до выдачи.</p><div class="actions"><a class="primary" href="#request">Оставить заявку</a><a class="secondary" href="https://t.me/northstartrade" target="_blank">Telegram</a><a class="secondary" href="https://wa.me/79000000000" target="_blank">WhatsApp</a></div><div class="stats"><div class="stat"><small>Товаров</small><b id="statProducts">0</b></div><div class="stat"><small>Категорий</small><b id="statCategories">0</b></div><div class="stat"><small>Маршрутов</small><b id="statRoutes">0</b></div><div class="stat"><small>Заявок</small><b id="statRequests">0</b></div></div></div>
       <div class="panel" id="request"><div class="eyebrow">Заявка из каталога</div><h2>Оставьте заявку</h2><p class="sub">Выберите товар, маршрут, бюджет и срок ожидания. После отправки вы получите номер заявки.</p><form id="requestForm"><label><span>Товар</span><select id="productSelect"></select></label><div class="mini-preview"><img id="previewImage" src="" alt="Товар" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=1200&q=80'"><div><div class="pill" id="previewCategory">Категория</div><div style="font-size:18px;font-weight:700;margin-top:8px" id="previewTitle">Товар</div><div class="muted" id="previewMeta" style="margin-top:6px">—</div></div></div><label><span>Маршрут</span><select id="routeSelect"></select></label><div class="info-grid"><div><small>Ориентир рынка</small><b id="marketPrice">—</b></div><div><small>Минимум заявки</small><b id="minPrice">—</b></div><div><small>Логистика</small><b id="deliveryCost">—</b></div><div><small>Срок</small><b id="leadTime">—</b></div></div><div class="grid-2"><label><span>Имя</span><input id="name" required placeholder="Например, Алексей"></label><label><span>Телефон / Telegram</span><input id="phone" required placeholder="+7... / @telegram"></label></div><br><div class="grid-2"><label><span>Ваш бюджет, ₽</span><input id="price" type="number" required min="1"></label><label><span>Сколько готовы ждать, дней</span><input id="wait" type="number" required min="1" max="120" value="14"></label></div><br><label><span>Комментарий</span><textarea id="comment" rows="3" placeholder="Цвет, память, комплектация, город получения"></textarea></label><div id="message"></div><button class="primary" style="width:100%;justify-content:center;margin-top:12px" type="submit">Отправить заявку</button></form></div></div></section>
@@ -397,6 +394,25 @@ function clientPortalCheck(){
   if(!r){box.innerHTML='<b>Заявка не найдена</b><p class="muted">Проверьте номер заявки или контакт.</p>';return}
   box.innerHTML=`<h4 style="margin:0 0 8px">${h(r.code)} · ${h(r.product)}</h4><p class="muted">Маршрут: ${h(r.route)}</p><p>Статус: <span class="status-badge">${h(r.status)}</span></p><p>Бюджет: ${r.price?fmt(r.price):'По согласованию'} · Ожидание: ${h(r.wait)} дн.</p><p class="muted">Комментарий менеджера появится после подключения CRM/админки с серверной базой.</p>`;
 }
+
+
+function toggleMobileMenu(){
+  const panel=document.getElementById('mobileMenuPanel');
+  const backdrop=document.getElementById('mobileMenuBackdrop');
+  if(!panel||!backdrop) return;
+  const isOpen=panel.classList.contains('open');
+  panel.classList.toggle('open', !isOpen);
+  backdrop.classList.toggle('open', !isOpen);
+  document.body.style.overflow = !isOpen ? 'hidden' : '';
+}
+function closeMobileMenu(){
+  const panel=document.getElementById('mobileMenuPanel');
+  const backdrop=document.getElementById('mobileMenuBackdrop');
+  if(panel) panel.classList.remove('open');
+  if(backdrop) backdrop.classList.remove('open');
+  document.body.style.overflow='';
+}
+window.addEventListener('resize',()=>{ if(window.innerWidth>700) closeMobileMenu(); });
 
 </script>
 
