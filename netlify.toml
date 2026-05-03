@@ -1,0 +1,42 @@
+[build]
+  publish = "."
+
+[[redirects]]
+  from = "/privacy"
+  to = "/pages/privacy.html"
+  status = 200
+
+[[redirects]]
+  from = "/terms"
+  to = "/pages/terms.html"
+  status = 200
+
+[[redirects]]
+  from = "/refund"
+  to = "/pages/refund.html"
+  status = 200
+
+[[redirects]]
+  from = "/dubai-delivery"
+  to = "/pages/dubai-delivery.html"
+  status = 200
+
+[[redirects]]
+  from = "/iphone-dubai"
+  to = "/pages/iphone-dubai.html"
+  status = 200
+
+[[redirects]]
+  from = "/cosmetics-dubai"
+  to = "/pages/cosmetics-dubai.html"
+  status = 200
+
+[[redirects]]
+  from = "/buyer-service"
+  to = "/pages/buyer-service.html"
+  status = 200
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
