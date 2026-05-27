@@ -1,0 +1,46 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "**/*",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/privacy",
+      "dest": "/pages/privacy.html"
+    },
+    {
+      "src": "/terms",
+      "dest": "/pages/terms.html"
+    },
+    {
+      "src": "/refund",
+      "dest": "/pages/refund.html"
+    },
+    {
+      "src": "/dubai-delivery",
+      "dest": "/pages/dubai-delivery.html"
+    },
+    {
+      "src": "/china-delivery",
+      "dest": "/pages/china-delivery.html"
+    },
+    {
+      "src": "/iphone-dubai",
+      "dest": "/pages/iphone-dubai.html"
+    },
+    {
+      "src": "/cosmetics-asia",
+      "dest": "/pages/cosmetics-asia.html"
+    },
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "/.*",
+      "dest": "/index.html"
+    }
+  ]
+}
